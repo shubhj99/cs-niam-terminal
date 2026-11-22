@@ -1,0 +1,19 @@
+{
+  "contract": "synthetic-education-v1",
+  "outcomes": [
+    {"id": "reading", "label": "Reading", "unit": "test points", "increment": "10"},
+    {"id": "attendance", "label": "Attendance", "unit": "attendance share", "increment": "0.10"}
+  ],
+  "denominator": "participant",
+  "periods": 3,
+  "programmes": [
+    {"id": "A", "name": "Aarohan Learning Trust", "population": 1000, "eligible": 2000, "effects": ["1.6", "0.026"], "status": "CLEARED"},
+    {"id": "B", "name": "Vidya Access Foundation", "population": 500, "eligible": 2000, "effects": ["6.8", "0.052"], "status": "CLEARED"},
+    {"id": "C", "name": "Fieldstone Education Initiative", "population": 500, "eligible": 2000, "effects": ["9.2", "0.032"], "status": "HOLD"}
+  ],
+  "replays": [
+    {"id": "EG-RJ", "kind": "target", "source_users": ["EG-RJ"], "series": ["1461", "2895", "8940"], "denominator": "5592", "expected": 160, "note": "Final cumulative ASER levels divided by the contractual target. Earlier cumulative snapshots would double-count gains."},
+    {"id": "GD-KE", "kind": "relative", "source_users": ["GD-KE"], "effect": "35.66", "denominator": "157.61", "expected": 23, "note": "Table II note: column 1 is the spillover group mean. Column 2 compares treatment households with within-village controls. Footnote 14 describes top-coding at the 99th percentile."},
+    {"id": "PR-HR / PR-UP", "kind": "context", "source_users": ["PR-HR", "PR-UP"], "left": "0.14", "right": "0.70", "note": "Cross-setting discrepancy in local standard deviations. No transport claim, common comparison contract or delivery-model effect is implied."}
+  ]
+}

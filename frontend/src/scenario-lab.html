@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<!-- POLICY -->
+<title>CS-NIAM | Scenario Lab</title>
+<style>/* STYLE */</style>
+</head>
+<body>
+<a class="skip" href="#main">Skip to main content</a>
+<header class="mast"><a class="wordmark" href="./index.html">CS–NIAM <span>Research Terminal</span></a>
+<nav aria-label="Workspaces"><a href="./index.html">← Evidence desk</a><a href="./scenario-lab.html" aria-current="page">Scenario lab</a></nav>
+<span class="connection" id="connection">Offline snapshot</span></header>
+<main id="main">
+<section class="title"><div><p class="eyebrow">Simulation / Scenario lab</p><h1>Portfolio sensitivity</h1></div><p>Fictional programmes and assumptions</p></section>
+<div class="desk lab">
+<section class="panel" aria-labelledby="assumptions-title">
+<div class="bar"><h2 id="assumptions-title">Decision assumptions</h2></div>
+<form id="settings" class="settings">
+<fieldset><legend>Portfolio preset</legend>
+<label class="check"><input type="checkbox" name="programme" value="A"> Aarohan</label>
+<label class="check"><input type="checkbox" name="programme" value="B" checked> Vidya</label>
+<label class="check"><input type="checkbox" name="programme" value="C" checked> Fieldstone</label>
+</fieldset>
+<div class="sliders">
+<label>Minimum reading weight <output id="lo-display" for="lo"></output><input id="lo" type="range" min="0" max="100" step="1" value="20"></label>
+<label>Maximum reading weight <output id="hi-display" for="hi"></output><input id="hi" type="range" min="0" max="100" step="1" value="80"></label>
+<label>Annual retention ρ <output id="rho-display" for="rho"></output><input id="rho" type="range" min="0" max="100" step="1" value="90"></label>
+<label>Strict preference margin e<input id="margin" type="text" inputmode="decimal" value="0" maxlength="40" aria-describedby="margin-note"></label>
+</div>
+<p id="margin-note" class="muted">A dimensionless margin such as 0.02 or 1/50.</p>
+<label class="check"><input id="clearance" type="checkbox"> Simulate clearance of Fieldstone’s fictional hold</label>
+<div class="actions"><button type="submit" class="primary">Evaluate portfolio</button><button id="restore" type="reset">Restore baseline</button></div>
+<p id="error" class="error" role="alert" hidden></p>
+</form>
+</section>
+<section class="panel" aria-labelledby="outcomes-title"><div class="bar"><h2 id="outcomes-title">Outcome quantities</h2><span class="tag">Synthetic demo</span></div>
+<p class="context">Three annual intervals. Participant denominator. The first gain is assumed and the next two are projected.</p>
+<div id="outcomes" class="results"></div></section>
+</div>
+<section class="panel" aria-labelledby="order-title"><div class="bar"><h2 id="order-title">Partial ordering &amp; witnesses</h2><button id="export" disabled>Export replay JSON</button></div>
+<div id="ordering" class="results"></div></section>
+<p id="announcement" class="visually-hidden" role="status"></p>
+</main>
+<footer>CS–NIAM · Scenario results apply only within the displayed contract</footer>
+<script>/* SCRIPT */</script>
+</body>
+</html>

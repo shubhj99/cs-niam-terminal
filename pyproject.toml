@@ -1,0 +1,10 @@
+[project]
+name = "cs-niam-terminal"
+version = "0.1.0"
+description = "Context-sensitive nonprofit evidence and decision workbench"
+requires-python = ">=3.11"
+dependencies = ["fastapi==0.165.0", "uvicorn==0.54.0"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["."]

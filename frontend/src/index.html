@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<!-- POLICY -->
+<title>CS-NIAM | Research Terminal</title>
+<style>/* STYLE */</style>
+</head>
+<body>
+<a class="skip" href="#main">Skip to main content</a>
+<header class="mast"><a class="wordmark" href="./index.html">CS–NIAM <span>Research Terminal</span></a>
+<nav aria-label="Workspaces"><a href="./index.html" aria-current="page">Evidence desk</a><a href="./scenario-lab.html">Scenario lab ↗</a></nav>
+<span class="connection" id="connection">Offline snapshot</span></header>
+<main id="main">
+<section class="title"><div><p class="eyebrow">Evidence and allocation research</p><h1>Programme register</h1></div><p id="catalog-count"></p></section>
+<div class="desk">
+<section class="panel register" aria-labelledby="coverage-title">
+<div class="bar"><h2 id="coverage-title">Coverage</h2><a href="#dossier">Go to dossier ↓</a></div>
+<div class="filters">
+<label>Find a programme<input id="search" type="search" placeholder="Organisation, sector or ID"></label>
+<label>Release<select id="release"><option value="">All records</option><option value="PUBLIC_EVIDENCE">Public evidence</option><option value="SYNTHETIC_DEMO">Synthetic demo</option></select></label>
+</div>
+<div class="scroll" role="region" aria-label="Programme records" tabindex="0">
+<table><thead><tr><th scope="col">Organisation / programme</th><th scope="col">Release</th><th scope="col">Sector</th></tr></thead><tbody id="rows"></tbody></table>
+</div><p id="empty" class="empty" hidden>No matching programmes.</p>
+</section>
+<section class="panel dossier" id="dossier" aria-labelledby="record-title">
+<div class="bar"><h2 id="record-title" tabindex="-1">Programme dossier</h2><span id="record-release" class="tag"></span></div>
+<p id="record-context" class="context"></p>
+<div id="profiles" class="profiles"></div>
+</section>
+</div>
+<section class="panel comparison" aria-labelledby="compare-heading">
+<div class="bar"><h2 id="compare-heading">Compare &amp; gate trace</h2></div>
+<form id="compare-form" class="controls">
+<label>Programme A<select id="left"></select></label>
+<label>Programme B<select id="right"></select></label>
+<button type="submit" class="primary">Run comparison</button>
+</form>
+<div id="comparison" class="results"></div>
+</section>
+<section class="panel" aria-labelledby="validation-heading">
+<div class="bar"><h2 id="validation-heading">Published arithmetic replay</h2><button type="button" id="run-validation">Run replay</button></div>
+<p class="context">Two published arithmetic checks and one cross-setting stress test. Reviewer agreement and predictive accuracy require separate validation.</p>
+<div id="validation" class="results"></div>
+</section>
+<section class="panel memo" id="memo" aria-labelledby="memo-title">
+<div class="bar"><h2 id="memo-title">Board memo</h2><div class="actions"><button id="export" disabled>Export replay JSON</button><button id="print">Print memo</button></div></div>
+<div id="memo-body" class="results"></div>
+</section>
+<p id="announcement" class="visually-hidden" role="status"></p>
+</main>
+<footer>CS–NIAM · Evidence register and synthetic decision demonstration</footer>
+<script>/* SCRIPT */</script>
+</body>
+</html>

@@ -1,0 +1,520 @@
+{
+  "version": "cs-niam-replay-1",
+  "kind": "scenario",
+  "parameters": {
+    "ids": [
+      "B",
+      "C"
+    ],
+    "margin": "0",
+    "mode": "point_estimates",
+    "retention": "0.9",
+    "hypothetical_clearance": true,
+    "stakeholders": [
+      {
+        "name": "Reading priority",
+        "lower": [
+          "0.6",
+          "0.2"
+        ],
+        "upper": [
+          "0.8",
+          "0.4"
+        ],
+        "inequalities": []
+      }
+    ]
+  },
+  "snapshot": {
+    "profiles": [
+      {
+        "id": "B",
+        "organisation": "Vidya Access Foundation",
+        "sector": "Education",
+        "I": {
+          "programme": "Fictional school portfolio",
+          "geography": "Synthetic shared trial setting",
+          "period": "Three annual intervals",
+          "reach": "500 simulated participants",
+          "outcomes": [
+            {
+              "kind": "CONTRIBUTION_SCENARIO",
+              "state": "PROJECTED",
+              "metric": "Reading",
+              "value": "6.8",
+              "unit": "test points",
+              "denominator": "participant",
+              "scope": {
+                "construct_id": "reading",
+                "unit": "test points",
+                "polarity": "higher",
+                "comparator_id": "synthetic-status-quo",
+                "target_population": "synthetic education cohort",
+                "horizon": "3 years",
+                "estimand_type": "SCENARIO"
+              }
+            },
+            {
+              "kind": "CONTRIBUTION_SCENARIO",
+              "state": "PROJECTED",
+              "metric": "Attendance",
+              "value": "0.052",
+              "unit": "attendance share",
+              "denominator": "participant",
+              "scope": {
+                "construct_id": "attendance",
+                "unit": "attendance share",
+                "polarity": "higher",
+                "comparator_id": "synthetic-status-quo",
+                "target_population": "synthetic education cohort",
+                "horizon": "3 years",
+                "estimand_type": "SCENARIO"
+              }
+            }
+          ],
+          "distribution": "No subgroup adjustments in this fixture",
+          "time_basis": "Initial assumed annual gain; later intervals projected",
+          "harms": "Fictional clearance assumption"
+        },
+        "E": {
+          "source": "CS-NIAM synthetic portfolio",
+          "locator": "backend/demo-data.json",
+          "url": null,
+          "design": "Illustrative values for a shared outcome contract",
+          "missingness": "No participant data",
+          "limitations": "Synthetic figures and clearance involve no real organisations",
+          "uncertainty": "No simultaneous score-bound certificate",
+          "source_version": "synthetic-education-v1"
+        },
+        "G": {
+          "controls": "Not evaluated in scenario",
+          "compliance": "Not applicable"
+        },
+        "F": {
+          "reported_spend": "Not entered",
+          "unrestricted_liquidity": "Not entered",
+          "incremental_economic_cost": "Not entered"
+        },
+        "D": {
+          "safeguard": "CLEARED",
+          "release": "SYNTHETIC_DEMO",
+          "abstention": null
+        }
+      },
+      {
+        "id": "C",
+        "organisation": "Fieldstone Education Initiative",
+        "sector": "Education",
+        "I": {
+          "programme": "Fictional school portfolio",
+          "geography": "Synthetic shared trial setting",
+          "period": "Three annual intervals",
+          "reach": "500 simulated participants",
+          "outcomes": [
+            {
+              "kind": "CONTRIBUTION_SCENARIO",
+              "state": "PROJECTED",
+              "metric": "Reading",
+              "value": "9.2",
+              "unit": "test points",
+              "denominator": "participant",
+              "scope": {
+                "construct_id": "reading",
+                "unit": "test points",
+                "polarity": "higher",
+                "comparator_id": "synthetic-status-quo",
+                "target_population": "synthetic education cohort",
+                "horizon": "3 years",
+                "estimand_type": "SCENARIO"
+              }
+            },
+            {
+              "kind": "CONTRIBUTION_SCENARIO",
+              "state": "PROJECTED",
+              "metric": "Attendance",
+              "value": "0.032",
+              "unit": "attendance share",
+              "denominator": "participant",
+              "scope": {
+                "construct_id": "attendance",
+                "unit": "attendance share",
+                "polarity": "higher",
+                "comparator_id": "synthetic-status-quo",
+                "target_population": "synthetic education cohort",
+                "horizon": "3 years",
+                "estimand_type": "SCENARIO"
+              }
+            }
+          ],
+          "distribution": "No subgroup adjustments in this fixture",
+          "time_basis": "Initial assumed annual gain; later intervals projected",
+          "harms": "Fictional interim safeguard hold"
+        },
+        "E": {
+          "source": "CS-NIAM synthetic portfolio",
+          "locator": "backend/demo-data.json",
+          "url": null,
+          "design": "Illustrative values for a shared outcome contract",
+          "missingness": "No participant data",
+          "limitations": "Synthetic figures and clearance involve no real organisations",
+          "uncertainty": "No simultaneous score-bound certificate",
+          "source_version": "synthetic-education-v1"
+        },
+        "G": {
+          "controls": "Not evaluated in scenario",
+          "compliance": "Not applicable"
+        },
+        "F": {
+          "reported_spend": "Not entered",
+          "unrestricted_liquidity": "Not entered",
+          "incremental_economic_cost": "Not entered"
+        },
+        "D": {
+          "safeguard": "HOLD",
+          "release": "SYNTHETIC_DEMO",
+          "abstention": null
+        }
+      }
+    ],
+    "demo": {
+      "contract": "synthetic-education-v1",
+      "outcomes": [
+        {
+          "id": "reading",
+          "label": "Reading",
+          "unit": "test points",
+          "increment": "10"
+        },
+        {
+          "id": "attendance",
+          "label": "Attendance",
+          "unit": "attendance share",
+          "increment": "0.10"
+        }
+      ],
+      "denominator": "participant",
+      "periods": 3,
+      "programmes": [
+        {
+          "id": "A",
+          "name": "Aarohan Learning Trust",
+          "population": 1000,
+          "eligible": 2000,
+          "effects": [
+            "1.6",
+            "0.026"
+          ],
+          "status": "CLEARED"
+        },
+        {
+          "id": "B",
+          "name": "Vidya Access Foundation",
+          "population": 500,
+          "eligible": 2000,
+          "effects": [
+            "6.8",
+            "0.052"
+          ],
+          "status": "CLEARED"
+        },
+        {
+          "id": "C",
+          "name": "Fieldstone Education Initiative",
+          "population": 500,
+          "eligible": 2000,
+          "effects": [
+            "9.2",
+            "0.032"
+          ],
+          "status": "HOLD"
+        }
+      ],
+      "replays": [
+        {
+          "id": "EG-RJ",
+          "kind": "target",
+          "source_users": [
+            "EG-RJ"
+          ],
+          "series": [
+            "1461",
+            "2895",
+            "8940"
+          ],
+          "denominator": "5592",
+          "expected": 160,
+          "note": "Final cumulative ASER levels divided by the contractual target. Earlier cumulative snapshots would double-count gains."
+        },
+        {
+          "id": "GD-KE",
+          "kind": "relative",
+          "source_users": [
+            "GD-KE"
+          ],
+          "effect": "35.66",
+          "denominator": "157.61",
+          "expected": 23,
+          "note": "Table II note: column 1 is the spillover group mean. Column 2 compares treatment households with within-village controls. Footnote 14 describes top-coding at the 99th percentile."
+        },
+        {
+          "id": "PR-HR / PR-UP",
+          "kind": "context",
+          "source_users": [
+            "PR-HR",
+            "PR-UP"
+          ],
+          "left": "0.14",
+          "right": "0.70",
+          "note": "Cross-setting discrepancy in local standard deviations. No transport claim, common comparison contract or delivery-model effect is implied."
+        }
+      ]
+    }
+  },
+  "result": {
+    "status": "EVALUATED",
+    "scope": "synthetic-education-v1",
+    "mode": "point_estimates",
+    "gate_trace": [
+      {
+        "p": "B",
+        "q": "C",
+        "eligible": true,
+        "checks": [
+          {
+            "gate": "release",
+            "p": "SYNTHETIC_DEMO",
+            "q": "SYNTHETIC_DEMO",
+            "pass": true
+          },
+          {
+            "gate": "attendance.construct_id",
+            "p": "attendance",
+            "q": "attendance",
+            "pass": true
+          },
+          {
+            "gate": "attendance.unit",
+            "p": "attendance share",
+            "q": "attendance share",
+            "pass": true
+          },
+          {
+            "gate": "attendance.polarity",
+            "p": "higher",
+            "q": "higher",
+            "pass": true
+          },
+          {
+            "gate": "attendance.comparator_id",
+            "p": "synthetic-status-quo",
+            "q": "synthetic-status-quo",
+            "pass": true
+          },
+          {
+            "gate": "attendance.target_population",
+            "p": "synthetic education cohort",
+            "q": "synthetic education cohort",
+            "pass": true
+          },
+          {
+            "gate": "attendance.horizon",
+            "p": "3 years",
+            "q": "3 years",
+            "pass": true
+          },
+          {
+            "gate": "attendance.estimand_type",
+            "p": "SCENARIO",
+            "q": "SCENARIO",
+            "pass": true
+          },
+          {
+            "gate": "reading.construct_id",
+            "p": "reading",
+            "q": "reading",
+            "pass": true
+          },
+          {
+            "gate": "reading.unit",
+            "p": "test points",
+            "q": "test points",
+            "pass": true
+          },
+          {
+            "gate": "reading.polarity",
+            "p": "higher",
+            "q": "higher",
+            "pass": true
+          },
+          {
+            "gate": "reading.comparator_id",
+            "p": "synthetic-status-quo",
+            "q": "synthetic-status-quo",
+            "pass": true
+          },
+          {
+            "gate": "reading.target_population",
+            "p": "synthetic education cohort",
+            "q": "synthetic education cohort",
+            "pass": true
+          },
+          {
+            "gate": "reading.horizon",
+            "p": "3 years",
+            "q": "3 years",
+            "pass": true
+          },
+          {
+            "gate": "reading.estimand_type",
+            "p": "SCENARIO",
+            "q": "SCENARIO",
+            "pass": true
+          },
+          {
+            "gate": "compatible contract",
+            "p": "synthetic-education-v1",
+            "q": "synthetic-education-v1",
+            "pass": true
+          },
+          {
+            "gate": "safeguard",
+            "p": "CLEARED",
+            "q": "CLEARED",
+            "pass": true
+          },
+          {
+            "gate": "uncertainty certificate",
+            "p": "point_estimates",
+            "q": "point_estimates",
+            "pass": true
+          }
+        ]
+      }
+    ],
+    "safeguards": {
+      "B": "CLEARED",
+      "C": "CLEARED"
+    },
+    "retention_factor": {
+      "exact": "271/100",
+      "decimal": "2.710000000000"
+    },
+    "outcomes": {
+      "B": {
+        "population": 500,
+        "eligible": 2000,
+        "denominator": "participant",
+        "initial_effects": [
+          "6.8",
+          "0.052"
+        ],
+        "quantities": [
+          {
+            "exact": "9214",
+            "decimal": "9214.000000000000"
+          },
+          {
+            "exact": "3523/50",
+            "decimal": "70.460000000000"
+          }
+        ],
+        "normalized": [
+          {
+            "exact": "4607/7500",
+            "decimal": "0.614266666667"
+          },
+          {
+            "exact": "3523/7500",
+            "decimal": "0.469733333333"
+          }
+        ]
+      },
+      "C": {
+        "population": 500,
+        "eligible": 2000,
+        "denominator": "participant",
+        "initial_effects": [
+          "9.2",
+          "0.032"
+        ],
+        "quantities": [
+          {
+            "exact": "12466",
+            "decimal": "12466.000000000000"
+          },
+          {
+            "exact": "1084/25",
+            "decimal": "43.360000000000"
+          }
+        ],
+        "normalized": [
+          {
+            "exact": "6233/7500",
+            "decimal": "0.831066666667"
+          },
+          {
+            "exact": "542/1875",
+            "decimal": "0.289066666667"
+          }
+        ]
+      }
+    },
+    "crossings": [
+      {
+        "p": "B",
+        "q": "C",
+        "reading_weight": {
+          "exact": "5/11",
+          "decimal": "0.454545454545"
+        }
+      }
+    ],
+    "edges": [
+      [
+        "C",
+        "B"
+      ]
+    ],
+    "stakeholders": [
+      {
+        "name": "Reading priority",
+        "vertices": [
+          [
+            "3/5",
+            "2/5"
+          ],
+          [
+            "4/5",
+            "1/5"
+          ]
+        ],
+        "pairs": [
+          {
+            "p": "B",
+            "q": "C",
+            "relation": "q_robustly_preferred",
+            "minimum": "-5149/37500",
+            "maximum": "-542/9375",
+            "minimizing_weights": [
+              "4/5",
+              "1/5"
+            ],
+            "maximizing_weights": [
+              "3/5",
+              "2/5"
+            ]
+          }
+        ],
+        "edges": [
+          [
+            "C",
+            "B"
+          ]
+        ]
+      }
+    ],
+    "undominated": [
+      "C"
+    ]
+  }
+}

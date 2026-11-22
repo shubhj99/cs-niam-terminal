@@ -1,0 +1,538 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-opo6PZsZRFD31A3kRBbEDVfNpttB664GnTG0lfvZKdc='; style-src 'sha256-LDZ3ypMRzns0VWmy8dX3slGl0wF/HosdTr2VqqlVHeg='; connect-src 'self' http://127.0.0.1:8000; base-uri 'none'; object-src 'none'; form-action 'none'">
+<title>CS-NIAM | Scenario Lab</title>
+<style>:root{color-scheme:light;--ink:#202934;--navy:#152737;--edge:#c9c5ba;--paper:#f4f1e9;--sheet:#fffefa;--muted:#485463;--focus:#064f82;--hold:#762f33}
+*{box-sizing:border-box}
+body{margin:0;background:var(--paper);color:var(--ink);font:15px/1.5 "Segoe UI",Arial,sans-serif}
+[hidden]{display:none!important}
+a{color:#214b6b;text-underline-offset:3px}
+button,input,select{font:inherit;color:inherit}
+button,select,input:not([type=checkbox],[type=range]){border:1px solid #777f84;border-radius:2px;background:#fffefa;padding:.42rem .64rem;min-height:36px}
+button{cursor:pointer}
+button:hover:not(:disabled),button[aria-pressed=true]{background:#e1e7eb}
+button:disabled{opacity:.62;cursor:default}
+button.primary{background:var(--navy);color:white;border-color:var(--navy)}
+button.primary:hover:not(:disabled){background:#27455b}
+:focus-visible{outline:3px solid var(--focus);outline-offset:2px}
+:where(.mast,.skip) :focus-visible{outline-color:#f8d895}
+.skip{position:absolute;left:1rem;top:-5rem;background:white;color:var(--navy);padding:.5rem;z-index:5}
+.skip:focus{top:.5rem}
+.mast{display:flex;align-items:center;gap:1rem 2rem;background:var(--navy);color:#fdf7eb;padding:.8rem max(1rem,calc((100% - 1480px)/2));border-bottom:4px solid #ae9b72;flex-wrap:wrap}
+.mast a{color:#fff8e9}
+.wordmark{font:bold 23px Georgia,serif;text-decoration:none;letter-spacing:.04em;white-space:nowrap}
+.wordmark span{font:500 13px "Segoe UI",sans-serif;letter-spacing:0;margin-left:.6rem}
+nav{display:flex;gap:1.2rem}
+nav a{padding:.24rem 0}
+nav a[aria-current=page]{text-decoration-thickness:2px}
+.connection{margin-left:auto;color:#f0ddba;font-size:.86rem}
+main{max-width:1480px;margin:auto;padding:0 1rem 1.7rem}
+.title{display:flex;justify-content:space-between;align-items:end;gap:12px 24px;flex-wrap:wrap;margin:1.35rem 0 .85rem;border-bottom:1px solid var(--edge);padding-bottom:.8rem}
+.title p{margin:.15rem 0}
+h1,h2,h3{font-family:Georgia,"Times New Roman",serif;font-weight:normal;line-height:1.2;margin:0}
+h1{font-size:clamp(2rem,4.6vw,3.1rem)}
+h2{font-size:1.42rem}
+h3{font-size:1.2rem}
+.eyebrow,.tag{font-size:.78rem;letter-spacing:.085em;text-transform:uppercase;font-weight:700}
+.eyebrow,.muted{color:var(--muted)}
+.tag{max-width:100%;color:#334a5a;background:#e6ebed;padding:.2rem .42rem}
+.desk{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.18fr);gap:.85rem;align-items:start}
+.desk.lab{grid-template-columns:minmax(0,.74fr) minmax(0,1.26fr)}
+.panel{min-width:0;border:1px solid var(--edge);background:var(--sheet);margin:0 0 .85rem}
+.bar{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:.5rem .85rem;padding:.65rem .85rem;background:#e9e6dd;border-bottom:1px solid var(--edge)}
+.filters,.controls,.actions{display:flex;flex-wrap:wrap;align-items:end;gap:.52rem .75rem}
+.filters,.controls,.settings,.results,.context,.profile-body{padding:.65rem .85rem}
+.context,.results p{margin:0 0 .55rem}
+.filters label,.controls label{flex:1;min-width:min(100%,150px)}
+label:not(.check){display:flex;flex-direction:column;font-weight:600;font-size:.86rem}
+label input,label select{width:100%}
+.scroll{max-width:100%;overflow:auto;overscroll-behavior-inline:contain}
+table{width:100%;border-collapse:collapse;font-variant-numeric:tabular-nums;font-size:.88rem}
+th,td{text-align:left;vertical-align:top;padding:.48rem .6rem;border-bottom:1px solid #dad6cc;overflow-wrap:anywhere}
+thead th{background:#eeece4;color:#33414c;white-space:nowrap}
+tbody th{font-weight:600}
+tbody tr:nth-child(even){background:#f8f7f2}
+td small,th small{display:block;font-weight:400;color:var(--muted);line-height:1.35}
+button.record-button{min-height:32px;text-align:left;padding:.13rem .33rem;margin:0 0 .12rem;border-color:transparent;font-weight:700}
+.profile-nav{display:flex;gap:.25rem;flex-wrap:wrap;padding:0 .85rem .5rem;border-bottom:1px solid var(--edge)}
+.profile-nav button{font-size:.85rem}
+.profile-body p{margin:.35rem 0}
+.claim{border-bottom:1px solid var(--edge);padding:.4rem 0 .64rem}
+.claim:last-child{border:0}
+.metric{font:1.5rem Georgia,serif;font-variant-numeric:tabular-nums}
+.facts{display:grid;gap:.6rem;margin:0 0 .65rem}
+.facts dt{font-weight:700;text-transform:capitalize}
+.facts dd{margin:0;overflow-wrap:anywhere}
+.disclosure,.error{color:var(--hold);font-weight:600}
+.result-head,.formula{font:1.15rem Georgia,serif}
+.formula{font-variant-numeric:tabular-nums}
+details{border-top:1px solid var(--edge);margin:.4rem 0;padding:.38rem 0}
+summary{cursor:pointer;overflow-wrap:anywhere}
+.validation-item{padding:.55rem 0;border-bottom:1px solid var(--edge)}
+.validation-item:last-child{border:0}
+fieldset{border:1px solid var(--edge);margin:0 0 .6rem;padding:.45rem .65rem}
+legend{font-weight:700}
+.check{display:flex;align-items:center;gap:.45rem;margin:.25rem 0}
+.check input{width:1.12rem;height:1.12rem;flex:none}
+.sliders{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:.48rem .8rem;align-items:end}
+input[type=range]{min-height:30px;margin:0;accent-color:#2d5069}
+.settings .actions{margin:.65rem 0 0}
+.sensitivity{width:100%;max-width:600px;display:block;margin:.25rem 0 .6rem}
+.sensitivity text{fill:#253d4d;font:13px "Segoe UI",sans-serif}
+.empty{padding:.6rem}
+.visually-hidden{position:absolute;overflow:hidden;clip-path:inset(50%);width:1px;height:1px;white-space:nowrap}
+footer{color:var(--muted);padding:.65rem max(1rem,calc((100% - 1480px)/2));border-top:1px solid var(--edge)}
+@media(max-width:880px){.desk,.desk.lab{grid-template-columns:minmax(0,1fr)}.connection{margin:0}.mast{gap:.5rem 1rem}}
+@media(max-width:440px){main{padding:0 .5rem}.sliders{grid-template-columns:minmax(0,1fr)}nav{flex-wrap:wrap}.wordmark{white-space:normal}}
+@media print{body{background:white}body>*:not(main),main>*:not(.memo),.memo .actions{display:none!important}main{padding:0}.memo{border:0}.bar{background:white}}
+</style>
+</head>
+<body>
+<a class="skip" href="#main">Skip to main content</a>
+<header class="mast"><a class="wordmark" href="./index.html">CS–NIAM <span>Research Terminal</span></a>
+<nav aria-label="Workspaces"><a href="./index.html">← Evidence desk</a><a href="./scenario-lab.html" aria-current="page">Scenario lab</a></nav>
+<span class="connection" id="connection">Offline snapshot</span></header>
+<main id="main">
+<section class="title"><div><p class="eyebrow">Simulation / Scenario lab</p><h1>Portfolio sensitivity</h1></div><p>Fictional programmes and assumptions</p></section>
+<div class="desk lab">
+<section class="panel" aria-labelledby="assumptions-title">
+<div class="bar"><h2 id="assumptions-title">Decision assumptions</h2></div>
+<form id="settings" class="settings">
+<fieldset><legend>Portfolio preset</legend>
+<label class="check"><input type="checkbox" name="programme" value="A"> Aarohan</label>
+<label class="check"><input type="checkbox" name="programme" value="B" checked> Vidya</label>
+<label class="check"><input type="checkbox" name="programme" value="C" checked> Fieldstone</label>
+</fieldset>
+<div class="sliders">
+<label>Minimum reading weight <output id="lo-display" for="lo"></output><input id="lo" type="range" min="0" max="100" step="1" value="20"></label>
+<label>Maximum reading weight <output id="hi-display" for="hi"></output><input id="hi" type="range" min="0" max="100" step="1" value="80"></label>
+<label>Annual retention ρ <output id="rho-display" for="rho"></output><input id="rho" type="range" min="0" max="100" step="1" value="90"></label>
+<label>Strict preference margin e<input id="margin" type="text" inputmode="decimal" value="0" maxlength="40" aria-describedby="margin-note"></label>
+</div>
+<p id="margin-note" class="muted">A dimensionless margin such as 0.02 or 1/50.</p>
+<label class="check"><input id="clearance" type="checkbox"> Simulate clearance of Fieldstone’s fictional hold</label>
+<div class="actions"><button type="submit" class="primary">Evaluate portfolio</button><button id="restore" type="reset">Restore baseline</button></div>
+<p id="error" class="error" role="alert" hidden></p>
+</form>
+</section>
+<section class="panel" aria-labelledby="outcomes-title"><div class="bar"><h2 id="outcomes-title">Outcome quantities</h2><span class="tag">Synthetic demo</span></div>
+<p class="context">Three annual intervals. Participant denominator. The first gain is assumed and the next two are projected.</p>
+<div id="outcomes" class="results"></div></section>
+</div>
+<section class="panel" aria-labelledby="order-title"><div class="bar"><h2 id="order-title">Partial ordering &amp; witnesses</h2><button id="export" disabled>Export replay JSON</button></div>
+<div id="ordering" class="results"></div></section>
+<p id="announcement" class="visually-hidden" role="status"></p>
+</main>
+<footer>CS–NIAM · Scenario results apply only within the displayed contract</footer>
+<script>'use strict';
+const CATALOG = {"profiles": [{"id": "EG-RJ", "organisation": "Educate Girls", "sector": "Education", "I": {"programme": "Education Development Impact Bond", "geography": "Bhilwara, India", "period": "2015–18", "reach": "Unknown in this release", "outcomes": [{"kind": "IDENTIFIED_ESTIMATE", "state": "OBSERVED", "metric": "Additional learning", "value": "8,940", "unit": "aggregate ASER levels", "denominator": null, "scope": {"construct_id": "Additional learning", "unit": "aggregate ASER levels", "polarity": "higher", "comparator_id": "trial-specific-EG-RJ", "target_population": "Bhilwara, India study cohort", "horizon": "2015–18", "estimand_type": "UNSPECIFIED"}}, {"kind": "TARGET_ATTAINMENT", "state": "OBSERVED", "metric": "Published learning target attainment", "value": "160", "unit": "%", "denominator": null, "scope": null}], "distribution": "Unknown in this release", "time_basis": "Final cumulative endline; earlier endlines cannot be summed", "harms": "No safeguard release review recorded"}, "E": {"source": "IDinsight · Final evaluation", "locator": "Outcome 1 and Appendix 9", "url": "https://golab.bsg.ox.ac.uk/documents/ID_Insight_2018_Educate_Girls_Development_Impact_Bond_-_Final_Evaluation_Report.pdf", "design": "Village-randomised evaluation. Learning gains for students enrolled in grades 3–5 were compared across treatment and control villages.", "missingness": "Only selected published fields captured", "limitations": "Aggregate across learners. The enrolment result uses a different, pre–post design. The 160% figure describes target attainment.", "uncertainty": "Unknown in this release", "source_version": "2015–18"}, "G": {"controls": "Unknown in this release", "compliance": "Unknown in this release"}, "F": {"reported_spend": "Unknown in this release", "unrestricted_liquidity": "Unknown in this release", "incremental_economic_cost": "Unknown in this release"}, "D": {"safeguard": "UNREVIEWED", "release": "PUBLIC_EVIDENCE", "abstention": "No approved comparison contract for this public record."}}, {"id": "PR-HR", "organisation": "Pratham", "sector": "Education", "I": {"programme": "Teacher-led TaRL", "geography": "Haryana, India", "period": "2016 paper", "reach": "Unknown in this release", "outcomes": [{"kind": "IDENTIFIED_ESTIMATE", "state": "OBSERVED", "metric": "Language effect", "value": "0.14", "unit": "standard deviations", "denominator": null, "scope": {"construct_id": "Language effect", "unit": "standard deviations", "polarity": "higher", "comparator_id": "trial-specific-PR-HR", "target_population": "Haryana, India study cohort", "horizon": "2016 paper", "estimand_type": "UNSPECIFIED"}}], "distribution": "Unknown in this release", "time_basis": "Study or reporting period shown above", "harms": "No safeguard release review recorded"}, "E": {"source": "Banerjee et al. · MIT-hosted paper", "locator": "Abstract, August 2016 version", "url": "https://economics.mit.edu/sites/default/files/2022-08/2016.08%20Maintreaming%20an%20Effective%20Intervention_TaR.pdf", "design": "Randomised scale-up study. Effect reported for students enrolled at baseline in the study schools.", "missingness": "Only selected published fields captured", "limitations": "Delivery model and study population differ by state. Each standardisation refers to its own study context. This release pins the cited paper version.", "uncertainty": "Unknown in this release", "source_version": "2016 paper"}, "G": {"controls": "Unknown in this release", "compliance": "Unknown in this release"}, "F": {"reported_spend": "Unknown in this release", "unrestricted_liquidity": "Unknown in this release", "incremental_economic_cost": "Unknown in this release"}, "D": {"safeguard": "UNREVIEWED", "release": "PUBLIC_EVIDENCE", "abstention": "No approved comparison contract for this public record."}}, {"id": "PR-UP", "organisation": "Pratham", "sector": "Education", "I": {"programme": "Volunteer-led TaRL camps", "geography": "Uttar Pradesh, India", "period": "2016 paper", "reach": "Unknown in this release", "outcomes": [{"kind": "IDENTIFIED_ESTIMATE", "state": "OBSERVED", "metric": "Language effect", "value": "0.70", "unit": "standard deviations", "denominator": null, "scope": {"construct_id": "Language effect", "unit": "standard deviations", "polarity": "higher", "comparator_id": "trial-specific-PR-UP", "target_population": "Uttar Pradesh, India study cohort", "horizon": "2016 paper", "estimand_type": "UNSPECIFIED"}}], "distribution": "Unknown in this release", "time_basis": "Study or reporting period shown above", "harms": "No safeguard release review recorded"}, "E": {"source": "Banerjee et al. · MIT-hosted paper", "locator": "Abstract, August 2016 version", "url": "https://economics.mit.edu/sites/default/files/2022-08/2016.08%20Maintreaming%20an%20Effective%20Intervention_TaR.pdf", "design": "Randomised scale-up study. Effect reported for students enrolled at baseline in the study schools.", "missingness": "Only selected published fields captured", "limitations": "Delivery model and study population differ by state. Each standardisation refers to its own study context. This release pins the cited paper version.", "uncertainty": "Unknown in this release", "source_version": "2016 paper"}, "G": {"controls": "Unknown in this release", "compliance": "Unknown in this release"}, "F": {"reported_spend": "Unknown in this release", "unrestricted_liquidity": "Unknown in this release", "incremental_economic_cost": "Unknown in this release"}, "D": {"safeguard": "UNREVIEWED", "release": "PUBLIC_EVIDENCE", "abstention": "No approved comparison contract for this public record."}}, {"id": "GD-KE", "organisation": "GiveDirectly", "sector": "Poverty", "I": {"programme": "Unconditional cash transfers", "geography": "Rural Kenya", "period": "2016 paper", "reach": "Unknown in this release", "outcomes": [{"kind": "IDENTIFIED_ESTIMATE", "state": "OBSERVED", "metric": "Monthly nondurable spending effect", "value": "35.66", "unit": "USD PPP / household / month", "denominator": null, "scope": {"construct_id": "Monthly nondurable spending effect", "unit": "USD PPP / household / month", "polarity": "higher", "comparator_id": "trial-specific-GD-KE", "target_population": "Rural Kenya study cohort", "horizon": "2016 paper", "estimand_type": "UNSPECIFIED"}}], "distribution": "Unknown in this release", "time_basis": "Monthly expenditure at approximately nine-month endline", "harms": "No safeguard release review recorded"}, "E": {"source": "Haushofer & Shapiro · QJE", "locator": "Table II, nondurable expenditure, columns 1–2", "url": "https://johanneshaushofer.com/publications/Haushofer_Shapiro_UCT_QJE_2016.pdf", "design": "Treatment households compared with control households within villages. Endline approximately nine months after transfers began.", "missingness": "Only selected published fields captured", "limitations": "The standard error is 5.85. The replay uses the reported control mean for a descriptive scaling of the effect. Long-term effects are outside this record.", "uncertainty": "Published standard error 5.85; no simultaneous bound certificate", "source_version": "2016 paper"}, "G": {"controls": "Unknown in this release", "compliance": "Unknown in this release"}, "F": {"reported_spend": "Unknown in this release", "unrestricted_liquidity": "Unknown in this release", "incremental_economic_cost": "Unknown in this release"}, "D": {"safeguard": "UNREVIEWED", "release": "PUBLIC_EVIDENCE", "abstention": "No approved comparison contract for this public record."}}, {"id": "AP-IN", "organisation": "The Akshaya Patra Foundation", "sector": "Nutrition", "I": {"programme": "School meal delivery", "geography": "India", "period": "Mar 2026", "reach": "2.35 million children / day", "outcomes": [{"kind": "REPORTED_REACH_SPEND", "state": "OBSERVED", "metric": "Children served daily", "value": "2.35 million", "unit": "children / day", "denominator": null, "scope": null}], "distribution": "Unknown in this release", "time_basis": "Study or reporting period shown above", "harms": "No safeguard release review recorded"}, "E": {"source": "Akshaya Patra · 5 billionth meal update", "locator": "March 2026 milestone, daily reach", "url": "https://www.akshayapatra.org/5-billion-meals", "design": "Organisation-reported daily service reach.", "missingness": "Only selected published fields captured", "limitations": "Requires a separate design and outcome measure to estimate changes in learning, nutrition or attendance.", "uncertainty": "Unknown in this release", "source_version": "Mar 2026"}, "G": {"controls": "Unknown in this release", "compliance": "Unknown in this release"}, "F": {"reported_spend": "Unknown in this release", "unrestricted_liquidity": "Unknown in this release", "incremental_economic_cost": "Unknown in this release"}, "D": {"safeguard": "UNREVIEWED", "release": "PUBLIC_EVIDENCE", "abstention": "No approved comparison contract for this public record."}}, {"id": "GO-IN", "organisation": "Goonj", "sector": "Community", "I": {"programme": "Community development projects", "geography": "India", "period": "FY 2024–25", "reach": "19,000+ projects", "outcomes": [{"kind": "REPORTED_REACH_SPEND", "state": "OBSERVED", "metric": "Projects implemented", "value": "19,000+", "unit": "projects", "denominator": null, "scope": null}], "distribution": "Unknown in this release", "time_basis": "Study or reporting period shown above", "harms": "No safeguard release review recorded"}, "E": {"source": "Goonj · Annual Report", "locator": "Key Highlights", "url": "https://goonj.org/annual-reports/2024-25/", "design": "Annual programme activity reported by the organisation.", "missingness": "Only selected published fields captured", "limitations": "Project counts provide scale context. Beneficiary overlap and additional outcomes require separate evidence.", "uncertainty": "Unknown in this release", "source_version": "FY 2024–25"}, "G": {"controls": "Unknown in this release", "compliance": "Unknown in this release"}, "F": {"reported_spend": "Unknown in this release", "unrestricted_liquidity": "Unknown in this release", "incremental_economic_cost": "Unknown in this release"}, "D": {"safeguard": "UNREVIEWED", "release": "PUBLIC_EVIDENCE", "abstention": "No approved comparison contract for this public record."}}, {"id": "APF-IN", "organisation": "Azim Premji Foundation", "sector": "Education", "I": {"programme": "Azim Premji Scholarship, phase I", "geography": "India", "period": "FY 2024–25", "reach": ">25,000 students", "outcomes": [{"kind": "REPORTED_REACH_SPEND", "state": "OBSERVED", "metric": "Students supported", "value": ">25,000", "unit": "students", "denominator": null, "scope": null}], "distribution": "Unknown in this release", "time_basis": "Study or reporting period shown above", "harms": "No safeguard release review recorded"}, "E": {"source": "Azim Premji Foundation · Scholarship Phase I", "locator": "FY 2024–25 programme description", "url": "https://azimpremjifoundation.org/what-we-do/education/azim-premji-scholarship/scholarship-phase-I/", "design": "Foundation-reported support to eligible girls entering a degree or diploma programme.", "missingness": "Only selected published fields captured", "limitations": "The intake count leaves the effect on graduation, persistence and earnings open.", "uncertainty": "Unknown in this release", "source_version": "FY 2024–25"}, "G": {"controls": "Unknown in this release", "compliance": "Unknown in this release"}, "F": {"reported_spend": "Unknown in this release", "unrestricted_liquidity": "Unknown in this release", "incremental_economic_cost": "Unknown in this release"}, "D": {"safeguard": "UNREVIEWED", "release": "PUBLIC_EVIDENCE", "abstention": "No approved comparison contract for this public record."}}, {"id": "TCS-CSR", "organisation": "Tata Consultancy Services", "sector": "Multi-sector", "I": {"programme": "Global CSR portfolio", "geography": "Global", "period": "FY 2025–26", "reach": "18.1 million+ beneficiaries", "outcomes": [{"kind": "REPORTED_REACH_SPEND", "state": "OBSERVED", "metric": "Reported beneficiaries", "value": "18.1 million+", "unit": "beneficiaries", "denominator": null, "scope": null}], "distribution": "Unknown in this release", "time_basis": "Study or reporting period shown above", "harms": "No safeguard release review recorded"}, "E": {"source": "TCS · Integrated Annual Report", "locator": "Integrated Business Model, pp. 42–43", "url": "https://www.tcs.com/content/dam/tcs/investor-relations/financial-statements/2025-26/ar/annual-report-2025-2026.pdf", "design": "Company-reported global CSR reach. Reported expenditure is ₹1,153 crore.", "missingness": "Only selected published fields captured", "limitations": "The portfolio combines initiatives and geographies. Unique reach and net effects cannot be inferred from this figure.", "uncertainty": "Unknown in this release", "source_version": "FY 2025–26"}, "G": {"controls": "Unknown in this release", "compliance": "Unknown in this release"}, "F": {"reported_spend": "₹1,153 crore · global CSR spend", "unrestricted_liquidity": "Unknown in this release", "incremental_economic_cost": "Unknown in this release"}, "D": {"safeguard": "UNREVIEWED", "release": "PUBLIC_EVIDENCE", "abstention": "No approved comparison contract for this public record."}}, {"id": "INFY-CSR", "organisation": "Infosys", "sector": "Multi-sector", "I": {"programme": "India CSR expenditure", "geography": "India", "period": "FY 2025–26", "reach": "Unknown in this release", "outcomes": [], "distribution": "Unknown in this release", "time_basis": "Study or reporting period shown above", "harms": "No safeguard release review recorded"}, "E": {"source": "Infosys · Integrated Annual Report", "locator": "CSR Committee report, p. 136", "url": "https://www.infosys.com/investors/reports-filings/annual-report/annual/documents/infosys-ar-26.pdf", "design": "Company-reported CSR spend for the fiscal year. The report separately lists spending on ongoing projects from prior years and overseas CSR.", "missingness": "Only selected published fields captured", "limitations": "Expenditure describes resources committed. A programme-specific comparator and measured outcome are required for effectiveness.", "uncertainty": "Unknown in this release", "source_version": "FY 2025–26"}, "G": {"controls": "Unknown in this release", "compliance": "Unknown in this release"}, "F": {"reported_spend": "₹558.04 crore · company fiscal-year CSR spend", "unrestricted_liquidity": "Unknown in this release", "incremental_economic_cost": "Unknown in this release"}, "D": {"safeguard": "UNREVIEWED", "release": "PUBLIC_EVIDENCE", "abstention": "No approved comparison contract for this public record."}}, {"id": "A", "organisation": "Aarohan Learning Trust", "sector": "Education", "I": {"programme": "Fictional school portfolio", "geography": "Synthetic shared trial setting", "period": "Three annual intervals", "reach": "1,000 simulated participants", "outcomes": [{"kind": "CONTRIBUTION_SCENARIO", "state": "PROJECTED", "metric": "Reading", "value": "1.6", "unit": "test points", "denominator": "participant", "scope": {"construct_id": "reading", "unit": "test points", "polarity": "higher", "comparator_id": "synthetic-status-quo", "target_population": "synthetic education cohort", "horizon": "3 years", "estimand_type": "SCENARIO"}}, {"kind": "CONTRIBUTION_SCENARIO", "state": "PROJECTED", "metric": "Attendance", "value": "0.026", "unit": "attendance share", "denominator": "participant", "scope": {"construct_id": "attendance", "unit": "attendance share", "polarity": "higher", "comparator_id": "synthetic-status-quo", "target_population": "synthetic education cohort", "horizon": "3 years", "estimand_type": "SCENARIO"}}], "distribution": "No subgroup adjustments in this fixture", "time_basis": "Initial assumed annual gain; later intervals projected", "harms": "Fictional clearance assumption"}, "E": {"source": "CS-NIAM synthetic portfolio", "locator": "backend/demo-data.json", "url": null, "design": "Illustrative values for a shared outcome contract", "missingness": "No participant data", "limitations": "Synthetic figures and clearance involve no real organisations", "uncertainty": "No simultaneous score-bound certificate", "source_version": "synthetic-education-v1"}, "G": {"controls": "Not evaluated in scenario", "compliance": "Not applicable"}, "F": {"reported_spend": "Not entered", "unrestricted_liquidity": "Not entered", "incremental_economic_cost": "Not entered"}, "D": {"safeguard": "CLEARED", "release": "SYNTHETIC_DEMO", "abstention": null}}, {"id": "B", "organisation": "Vidya Access Foundation", "sector": "Education", "I": {"programme": "Fictional school portfolio", "geography": "Synthetic shared trial setting", "period": "Three annual intervals", "reach": "500 simulated participants", "outcomes": [{"kind": "CONTRIBUTION_SCENARIO", "state": "PROJECTED", "metric": "Reading", "value": "6.8", "unit": "test points", "denominator": "participant", "scope": {"construct_id": "reading", "unit": "test points", "polarity": "higher", "comparator_id": "synthetic-status-quo", "target_population": "synthetic education cohort", "horizon": "3 years", "estimand_type": "SCENARIO"}}, {"kind": "CONTRIBUTION_SCENARIO", "state": "PROJECTED", "metric": "Attendance", "value": "0.052", "unit": "attendance share", "denominator": "participant", "scope": {"construct_id": "attendance", "unit": "attendance share", "polarity": "higher", "comparator_id": "synthetic-status-quo", "target_population": "synthetic education cohort", "horizon": "3 years", "estimand_type": "SCENARIO"}}], "distribution": "No subgroup adjustments in this fixture", "time_basis": "Initial assumed annual gain; later intervals projected", "harms": "Fictional clearance assumption"}, "E": {"source": "CS-NIAM synthetic portfolio", "locator": "backend/demo-data.json", "url": null, "design": "Illustrative values for a shared outcome contract", "missingness": "No participant data", "limitations": "Synthetic figures and clearance involve no real organisations", "uncertainty": "No simultaneous score-bound certificate", "source_version": "synthetic-education-v1"}, "G": {"controls": "Not evaluated in scenario", "compliance": "Not applicable"}, "F": {"reported_spend": "Not entered", "unrestricted_liquidity": "Not entered", "incremental_economic_cost": "Not entered"}, "D": {"safeguard": "CLEARED", "release": "SYNTHETIC_DEMO", "abstention": null}}, {"id": "C", "organisation": "Fieldstone Education Initiative", "sector": "Education", "I": {"programme": "Fictional school portfolio", "geography": "Synthetic shared trial setting", "period": "Three annual intervals", "reach": "500 simulated participants", "outcomes": [{"kind": "CONTRIBUTION_SCENARIO", "state": "PROJECTED", "metric": "Reading", "value": "9.2", "unit": "test points", "denominator": "participant", "scope": {"construct_id": "reading", "unit": "test points", "polarity": "higher", "comparator_id": "synthetic-status-quo", "target_population": "synthetic education cohort", "horizon": "3 years", "estimand_type": "SCENARIO"}}, {"kind": "CONTRIBUTION_SCENARIO", "state": "PROJECTED", "metric": "Attendance", "value": "0.032", "unit": "attendance share", "denominator": "participant", "scope": {"construct_id": "attendance", "unit": "attendance share", "polarity": "higher", "comparator_id": "synthetic-status-quo", "target_population": "synthetic education cohort", "horizon": "3 years", "estimand_type": "SCENARIO"}}], "distribution": "No subgroup adjustments in this fixture", "time_basis": "Initial assumed annual gain; later intervals projected", "harms": "Fictional interim safeguard hold"}, "E": {"source": "CS-NIAM synthetic portfolio", "locator": "backend/demo-data.json", "url": null, "design": "Illustrative values for a shared outcome contract", "missingness": "No participant data", "limitations": "Synthetic figures and clearance involve no real organisations", "uncertainty": "No simultaneous score-bound certificate", "source_version": "synthetic-education-v1"}, "G": {"controls": "Not evaluated in scenario", "compliance": "Not applicable"}, "F": {"reported_spend": "Not entered", "unrestricted_liquidity": "Not entered", "incremental_economic_cost": "Not entered"}, "D": {"safeguard": "HOLD", "release": "SYNTHETIC_DEMO", "abstention": null}}], "demo": {"contract": "synthetic-education-v1", "outcomes": [{"id": "reading", "label": "Reading", "unit": "test points", "increment": "10"}, {"id": "attendance", "label": "Attendance", "unit": "attendance share", "increment": "0.10"}], "denominator": "participant", "periods": 3, "programmes": [{"id": "A", "name": "Aarohan Learning Trust", "population": 1000, "eligible": 2000, "effects": ["1.6", "0.026"], "status": "CLEARED"}, {"id": "B", "name": "Vidya Access Foundation", "population": 500, "eligible": 2000, "effects": ["6.8", "0.052"], "status": "CLEARED"}, {"id": "C", "name": "Fieldstone Education Initiative", "population": 500, "eligible": 2000, "effects": ["9.2", "0.032"], "status": "HOLD"}], "replays": [{"id": "EG-RJ", "kind": "target", "source_users": ["EG-RJ"], "series": ["1461", "2895", "8940"], "denominator": "5592", "expected": 160, "note": "Final cumulative ASER levels divided by the contractual target. Earlier cumulative snapshots would double-count gains."}, {"id": "GD-KE", "kind": "relative", "source_users": ["GD-KE"], "effect": "35.66", "denominator": "157.61", "expected": 23, "note": "Table II note: column 1 is the spillover group mean. Column 2 compares treatment households with within-village controls. Footnote 14 describes top-coding at the 99th percentile."}, {"id": "PR-HR / PR-UP", "kind": "context", "source_users": ["PR-HR", "PR-UP"], "left": "0.14", "right": "0.70", "note": "Cross-setting discrepancy in local standard deviations. No transport claim, common comparison contract or delivery-model effect is implied."}]}};
+/* The builder prepends the pinned catalogue and replay fixtures. */
+const VERSION = "cs-niam-replay-1";
+const scopes = ["construct_id", "unit", "polarity", "comparator_id", "target_population", "horizon", "estimand_type"];
+
+function fraction(n, d = 1n) {
+  if (!d) throw Error("A denominator cannot be zero.");
+  if (d < 0n) return fraction(-n, -d);
+  let x = n < 0n ? -n : n, y = d;
+  while (y) [x, y] = [y, x % y];
+  return [n / x, d / x];
+}
+function read(value) {
+  const s = String(value);
+  if (s.length > 120) throw Error("Numeric representation exceeds limit.");
+  if (/^[+-]?\d{1,80}\/\d{1,80}$/.test(s)) {
+    const [n, d] = s.split("/").map(BigInt);
+    return fraction(n, d);
+  }
+  const m = s.match(/^([+-]?)(\d{0,80})(?:\.(\d{0,80}))?(?:e([+-]?\d{1,3}))?$/i);
+  if (!m || !(m[2] || m[3]) || Math.abs(Number(m[4] || 0)) > 100) throw Error("Enter a bounded finite decimal or fraction.");
+  const exponent = Number(m[4] || 0) - (m[3] || "").length;
+  const n = BigInt((m[1] === "-" ? "-" : "") + (m[2] + (m[3] || "")));
+  const valueExact = exponent >= 0 ? fraction(n * 10n ** BigInt(exponent)) : fraction(n, 10n ** BigInt(-exponent));
+  if (valueExact.some(part => (part < 0n ? -part : part).toString(2).length > 512)) {
+    throw Error("Expanded numeric size exceeds limit.");
+  }
+  return valueExact;
+}
+const zero = fraction(0n), one = fraction(1n);
+const add = ([a,b], [c,d]) => fraction(a*d + c*b, b*d);
+const neg = ([a,b]) => [-a,b];
+const sub = (a,b) => add(a,neg(b));
+const mul = ([a,b], [c,d]) => fraction(a*c, b*d);
+const div = ([a,b], [c,d]) => fraction(a*d, b*c);
+const cmp = ([a,b], [c,d]) => a*d < c*b ? -1 : a*d > c*b ? 1 : 0;
+const exact = ([a,b]) => b === 1n ? String(a) : String(a) + "/" + String(b);
+function shown(value) {
+  const [n,d] = value;
+  const sign = n < 0n ? "-" : "";
+  const scaled = (n < 0n ? -n : n) * 10n ** 12n;
+  const q = scaled / d, r = scaled % d;
+  const rounded = q + (2n*r > d || (2n*r === d && q % 2n) ? 1n : 0n);
+  const digits = String(rounded).padStart(13, "0");
+  return {exact: exact(value), decimal: sign + digits.slice(0,-12) + "." + digits.slice(-12)};
+}
+function retentionFactor(value, periods) {
+  const r = read(value);
+  if (cmp(r,zero) < 0 || cmp(r,one) > 0) throw Error("Retention must be between 0 and 1.");
+  let total = zero, term = one;
+  for (let i=0; i<periods; i++) {
+    total = add(total,term);
+    term = mul(term,r);
+  }
+  return total;
+}
+function replayRows(rows) {
+  return rows.map(row => {
+    const entry = {id:row.id, kind:row.kind, note:row.note};
+    if (row.kind === "context") {
+      const gap = sub(read(row.left),read(row.right));
+      return {...entry, formula:"|" + row.left + " − " + row.right + "|", value:shown(cmp(gap,zero)<0 ? neg(gap) : gap),
+              status:"NON_COMPARATIVE", unit:"SD"};
+    }
+    if (row.kind === "target" && !row.series.length) throw Error("Missing cumulative observations.");
+    const raw = row.kind === "target" ? row.series.at(-1) : row.effect;
+    const denominator = read(row.denominator);
+    if (cmp(denominator,zero) <= 0) throw Error("Replay denominator must be positive.");
+    const value = mul(read("100"),div(read(raw),denominator));
+    const [n,d] = value;
+    const rounded = Number((n < 0n ? -1n : 1n) * ((2n*(n < 0n ? -n : n)+d)/(2n*d)));
+    return {...entry, formula:raw + " ÷ " + row.denominator + " × 100", value:shown(value), rounded,
+            expected:row.expected, status:rounded === row.expected ? "MATCH" : "MISMATCH", unit:"%"};
+  });
+}
+function endpoints(stakeholder) {
+  const lower = stakeholder.lower.map(read), upper = stakeholder.upper.map(read);
+  if (lower.length !== 2 || upper.length !== 2 || lower.some((a,i) => cmp(a,zero)<0 || cmp(a,upper[i])>0 || cmp(upper[i],one)>0)) {
+    throw Error("Each weight interval must be valid and between 0 and 1.");
+  }
+  let lo = lower[0], hi = upper[0];
+  function bound(a,b) {
+    if (!cmp(a,zero)) {
+      if (cmp(b,zero)<0) throw Error("The weight set is empty.");
+      return;
+    }
+    const edge = div(b,a);
+    if (cmp(a,zero)>0 && cmp(edge,hi)<0) hi = edge;
+    if (cmp(a,zero)<0 && cmp(edge,lo)>0) lo = edge;
+  }
+  bound(one,sub(one,lower[1]));
+  bound(neg(one),sub(upper[1],one));
+  for (const row of stakeholder.inequalities || []) {
+    if (row.coefficients.length !== 2) throw Error("Inequality dimension mismatch.");
+    const [a,b] = row.coefficients.map(read);
+    bound(sub(a,b),sub(read(row.rhs),b));
+  }
+  if (cmp(lo,hi)>0) throw Error("The weight set is empty.");
+  return cmp(lo,hi) ? [lo,hi] : [lo];
+}
+function pairs(items) {
+  return items.flatMap((p,i) => items.slice(i+1).map(q => [p,q]));
+}
+function gateTrace(p,q,statuses,mode,contract) {
+  const result = [];
+  const put = (gate,a,b,passed) => result.push({gate,p:a,q:b,pass:passed});
+  put("release",p.D.release,q.D.release,p.D.release === q.D.release);
+  const scopesByConstruct = profile => Object.fromEntries(profile.I.outcomes.filter(c=>c.scope).map(c=>[c.scope.construct_id,c.scope]));
+  const left = scopesByConstruct(p), right = scopesByConstruct(q);
+  for (const key of [...new Set([...Object.keys(left),...Object.keys(right)])].sort()) {
+    for (const field of scopes) {
+      const a = left[key]?.[field] ?? null, b = right[key]?.[field] ?? null;
+      put(key + "." + field,a,b,a !== null && a !== "UNSPECIFIED" && a === b);
+    }
+  }
+  put("compatible contract",contract,contract,contract !== null);
+  const a = statuses[p.id], b = statuses[q.id];
+  put("safeguard",a,b,a === "CLEARED" && b === "CLEARED");
+  put("uncertainty certificate",mode,mode,mode === "point_estimates");
+  return {p:p.id,q:q.id,eligible:result.every(row=>row.pass),checks:result};
+}
+function evaluate(parameters, profiles, demo, scenario) {
+  const {ids, stakeholders} = parameters;
+  const mode = parameters.mode || "point_estimates";
+  if (new Set(ids).size !== ids.length || ids.length < 2) throw Error("Select distinct records.");
+  const fixture = Object.fromEntries(demo.programmes.map(row=>[row.id,row]));
+  const isDemo = ids.every(id=>Object.hasOwn(fixture,id));
+  if (scenario && !isDemo) throw Error("Scenario evaluation requires synthetic records.");
+  const statuses = Object.fromEntries(profiles.map(row=>[row.id,row.D.safeguard]));
+  if (scenario && parameters.hypothetical_clearance && Object.hasOwn(statuses,"C")) statuses.C = "CLEARED";
+  const contract = isDemo ? demo.contract : null;
+  const trace = pairs(profiles).map(([p,q])=>gateTrace(p,q,statuses,mode,contract));
+  const factor = contract ? retentionFactor(scenario ? parameters.retention : "0.9",demo.periods) : null;
+  const scores = {}, outcomes = {};
+  if (contract) {
+    for (const id of ids) {
+      const row = fixture[id], n = read(row.population), h = read(demo.periods);
+      const quantities = row.effects.map(x=>mul(mul(n,read(x)),factor));
+      scores[id] = quantities.map((v,i)=>div(v,mul(mul(n,h),read(demo.outcomes[i].increment))));
+      outcomes[id] = {population:row.population, eligible:row.eligible, denominator:demo.denominator,
+                      initial_effects:row.effects, quantities:quantities.map(shown), normalized:scores[id].map(shown)};
+    }
+  }
+  const active = contract && mode === "point_estimates" ? ids.filter(id=>statuses[id]==="CLEARED") : [];
+  const margin = read(parameters.margin ?? "0");
+  if (cmp(margin,zero)<0) throw Error("Margin cannot be negative.");
+  const weights = w => [exact(w),exact(sub(one,w))];
+  const certificates = stakeholders.map(s=>{
+    const vertices = endpoints(s), edges = [];
+    const comparisons = pairs(active).map(([p,q])=>{
+      const [a,b] = scores[p].map((v,i)=>sub(v,scores[q][i]));
+      const score = w=>add(b,mul(w,sub(a,b)));
+      let low = vertices[0], high = vertices.at(-1);
+      if (cmp(score(low),score(high))>0) [low,high] = [high,low];
+      const m = score(low), M = score(high);
+      let relation = "incomparable";
+      if (cmp(m,margin)>0) {
+        relation = "p_robustly_preferred";
+        edges.push([p,q]);
+      } else if (cmp(M,neg(margin))<0) {
+        relation = "q_robustly_preferred";
+        edges.push([q,p]);
+      } else if (!cmp(m,zero) && !cmp(M,zero)) {
+        relation = "equivalent_on_selected_outcomes";
+      }
+      return {p,q,relation,minimum:exact(m),maximum:exact(M),
+              minimizing_weights:weights(low),maximizing_weights:weights(high)};
+    });
+    return {name:s.name,vertices:vertices.map(weights),pairs:comparisons,edges};
+  });
+  const edges = certificates[0].edges.filter(edge=>certificates.every(s=>s.edges.some(other=>other[0]===edge[0] && other[1]===edge[1]))).sort();
+  const crossings = pairs(active).flatMap(([p,q])=>{
+    const [a,b] = scores[p].map((v,i)=>sub(v,scores[q][i]));
+    if (!cmp(a,b)) return [];
+    const w = div(neg(b),sub(a,b));
+    return cmp(w,zero)>=0 && cmp(w,one)<=0 ? [{p,q,reading_weight:shown(w)}] : [];
+  });
+  return {status:trace.some(row=>row.eligible) ? "EVALUATED" : "ABSTAINED",scope:contract,mode,gate_trace:trace,
+          safeguards:statuses,retention_factor:factor ? shown(factor) : null,outcomes,crossings,edges,stakeholders:certificates,
+          undominated:active.filter(id=>!edges.some(edge=>edge[1]===id))};
+}
+function localBundle(kind, parameters) {
+  const ids = kind === "validation" ? [...new Set(CATALOG.demo.replays.flatMap(row=>row.source_users))] : parameters.ids;
+  const profiles = ids.map(id=>{
+    const record = CATALOG.profiles.find(row=>row.id===id);
+    if (!record) throw Error("Unknown record ID.");
+    return record;
+  });
+  const snapshot = {profiles,demo:CATALOG.demo};
+  const result = kind === "validation" ? replayRows(snapshot.demo.replays) : evaluate(parameters,profiles,snapshot.demo,kind==="scenario");
+  return {version:VERSION,kind,parameters,snapshot,result};
+}
+if (typeof module !== "undefined") module.exports = {localBundle,shown,read,retentionFactor};
+
+const $ = id => document.getElementById(id);
+const el = (tag,text,klass) => {
+  const out = document.createElement(tag);
+  if (text !== undefined) out.textContent = text;
+  if (klass) out.className = klass;
+  return out;
+};
+const announce = text => { $("announcement").textContent = text; };
+const engine = location.protocol === "file:" ? "http://127.0.0.1:8000" : location.origin;
+let apiAvailable = false;
+function sourceLink(url, label) {
+  const link = el("a",label);
+  const parsed = new URL(url);
+  if (parsed.protocol !== "https:") throw Error("Expected an HTTPS source.");
+  link.href = parsed.href;
+  link.rel = "noreferrer";
+  return link;
+}
+function table(headers, data, label) {
+  const viewport = el("div",undefined,"scroll");
+  viewport.tabIndex = 0;
+  viewport.setAttribute("role","region");
+  viewport.setAttribute("aria-label",label);
+  const node = el("table");
+  const head = el("thead"), line = el("tr");
+  for (const h of headers) {
+    const cell = el("th",h);
+    cell.scope = "col";
+    line.append(cell);
+  }
+  head.append(line);
+  const body = el("tbody");
+  for (const row of data) {
+    const tr = el("tr");
+    row.forEach((item,i)=>{
+      const td = el(i===0 ? "th" : "td");
+      if (!i) td.scope = "row";
+      td.append(item instanceof Node ? item : item ?? "Unknown");
+      tr.append(td);
+    });
+    body.append(tr);
+  }
+  node.append(head,body);
+  viewport.append(node);
+  return viewport;
+}
+function details(title) {
+  const d = el("details");
+  d.append(el("summary",title));
+  return d;
+}
+async function connect() {
+  try {
+    const response = await fetch(engine + "/health",{signal:AbortSignal.timeout(1200), credentials:"omit"});
+    if (!response.ok || (await response.json()).version !== VERSION) return;
+    apiAvailable = true;
+    $("connection").textContent = "API connected";
+    window.dispatchEvent(new Event("terminal:connected"));
+  } catch {
+    // A pinned offline snapshot is the normal file-mode fallback.
+  }
+}
+function equivalent(a,b) {
+  if (a === b) return true;
+  if (!a || !b || typeof a !== "object" || typeof b !== "object") return false;
+  if (Array.isArray(a) !== Array.isArray(b)) return false;
+  const keys = Object.keys(a);
+  return keys.length === Object.keys(b).length && keys.every(k=>Object.hasOwn(b,k) && equivalent(a[k],b[k]));
+}
+async function checkServer(bundle) {
+  if (!apiAvailable) return null;
+  const path = {compare:"/compare",scenario:"/scenario/evaluate",validation:"/replay/validation"}[bundle.kind];
+  try {
+    const opts = {signal:AbortSignal.timeout(2500),credentials:"omit"};
+    if (bundle.kind !== "validation") Object.assign(opts,{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify(bundle.parameters)});
+    const reply = await fetch(engine + path,opts);
+    if (!reply.ok) throw Error("API rejected the evaluation.");
+    return equivalent(await reply.json(),bundle) ? "API replay agrees with this export." : "API replay differs from this offline snapshot.";
+  } catch {
+    $("connection").textContent = "Offline snapshot";
+    apiAvailable = false;
+    return "API unavailable. Local replay is displayed.";
+  }
+}
+function save(bundle) {
+  const href = URL.createObjectURL(new Blob([JSON.stringify(bundle,null,2) + "\n"],{type:"application/json"}));
+  const anchor = el("a");
+  anchor.href = href;
+  anchor.download = "cs-niam-" + bundle.kind + "-replay.json";
+  document.body.append(anchor);
+  anchor.click();
+  anchor.remove();
+  setTimeout(()=>URL.revokeObjectURL(href),5000);
+  announce("Replay bundle exported.");
+}
+function gateView(data) {
+  const block = el("div");
+  const summary = data.edges.length ? data.edges.map(([p,q])=>p + " preferred to " + q).join(" · ") :
+    data.status === "ABSTAINED" ? "Ordering withheld by the comparison gates." : "No consensus preference edge.";
+  block.append(el("p",summary,"result-head"));
+  for (const pair of data.gate_trace) {
+    const failed = pair.checks.filter(x=>!x.pass);
+    const box = details(pair.p + " / " + pair.q + " · " + (pair.eligible ? "eligible" : failed.map(x=>x.gate).join(", ")));
+    box.append(table(["Gate","Programme " + pair.p,"Programme " + pair.q,"Result"],
+      pair.checks.map(row=>[row.gate,row.p,row.q,row.pass ? "Pass" : "Blocked"]),"Compatibility gate details"));
+    block.append(box);
+  }
+  return block;
+}
+function numeric(value,places = 7) {
+  return Number(value.decimal).toLocaleString("en-US",{maximumFractionDigits:places});
+}
+
+let latest = null, sequence = 0, timer = 0;
+function sensitivity(pair, quantities, lo, hi) {
+  const namespace = "http://www.w3.org/2000/svg";
+  const svg = document.createElementNS(namespace,"svg");
+  svg.setAttribute("viewBox","0 0 600 165");
+  svg.setAttribute("class","sensitivity");
+  svg.setAttribute("role","img");
+  svg.setAttribute("aria-label", pair.p + " versus " + pair.q + ". Zero-margin crossover at reading weight " +
+    pair.reading_weight.exact + ". Shaded range is the analyst’s admissible reading weight.");
+  const p = quantities[pair.p].normalized.map(x=>Number(x.decimal));
+  const q = quantities[pair.q].normalized.map(x=>Number(x.decimal));
+  const a = p[0]-q[0], b = p[1]-q[1];
+  const scale = Math.max(Math.abs(a),Math.abs(b));
+  const x = weight => 40 + 520*weight;
+  const y = difference => 74 - 49*difference/scale;
+  function mark(name,attributes,content) {
+    const node = document.createElementNS(namespace,name);
+    Object.entries(attributes).forEach(([key,value])=>node.setAttribute(key,String(value)));
+    if (content) node.textContent=content;
+    svg.append(node);
+  }
+  mark("rect",{x:x(lo),y:12,width:x(hi)-x(lo),height:120,fill:"#e3e9ed"});
+  mark("line",{x1:40,x2:560,y1:74,y2:74,stroke:"#687580","stroke-dasharray":"4 4"});
+  mark("line",{x1:40,x2:560,y1:y(b),y2:y(a),stroke:"#153e59","stroke-width":3});
+  mark("circle",{cx:x(Number(pair.reading_weight.decimal)),cy:74,r:5,fill:"#153e59"});
+  mark("text",{x:38,y:152},"0% reading");
+  mark("text",{x:563,y:152,"text-anchor":"end"},"100% reading");
+  return svg;
+}
+function parameters() {
+  const pct = id => String(Number($(id).value)/100);
+  const lower = pct("lo"), upper = pct("hi"), retention = pct("rho");
+  $("lo-display").textContent = $("lo").value + "%";
+  $("hi-display").textContent = $("hi").value + "%";
+  $("rho-display").textContent = retention;
+  return {ids:[...$("settings").querySelectorAll("input[name=programme]:checked")].map(x=>x.value),
+    stakeholders:[{name:"Analyst preference",lower:[lower,exact(sub(one,read(upper)))],
+      upper:[upper,exact(sub(one,read(lower)))],inequalities:[]}],
+    margin:$("margin").value.trim(),mode:"point_estimates",retention,hypothetical_clearance:$("clearance").checked};
+}
+function render() {
+  const ticket = ++sequence;
+  try {
+    const p = parameters();
+    const bundle = localBundle("scenario",p);
+    const {result} = bundle;
+    latest = bundle;
+    $("error").hidden = true;
+    $("export").disabled = false;
+    const entries = Object.entries(result.outcomes);
+    const factor = numeric(result.retention_factor);
+    $("outcomes").replaceChildren(
+      el("p","1 + " + p.retention + " + " + p.retention + "² = " + factor,"formula"),
+      table(["Programme","Denominator","Initial reading / attendance","Q reading / attendance","S reading / attendance"],
+        entries.map(([id,row])=>[id + " · " + result.safeguards[id],row.population + " " + row.denominator + " of " + row.eligible + " eligible",
+          row.initial_effects.join(" / "),row.quantities.map(v=>numeric(v)).join(" / "),row.normalized.map(v=>numeric(v)).join(" / ")]),"Quantity and normalized outcome values"),
+      el("p","Q = participant count × initial gain × " + factor + ". S = Q ÷ (participant count × 3 × benchmark increment).","muted"),
+      el("p","Benchmarks: 10 test points and 0.10 attendance share. Q uses point-person-years and attendance-equivalent years.","muted"));
+    const pane = gateView(result);
+    pane.append(el("p","Undominated among cleared candidates: " + (result.undominated.join(", ") || "none")));
+    for (const crossover of result.crossings) {
+      pane.append(el("p",crossover.p + " / " + crossover.q + " · zero-margin crossing w = " +
+        crossover.reading_weight.exact + " (≈ " + numeric(crossover.reading_weight) + ")","formula"),
+        sensitivity(crossover,result.outcomes,Number($("lo").value)/100,Number($("hi").value)/100));
+    }
+    for (const stakeholder of result.stakeholders) {
+      if (!stakeholder.pairs.length) continue;
+      pane.append(table(["Pair","Result","Min · witness","Max · witness"],stakeholder.pairs.map(pair=>[
+        pair.p + " / " + pair.q,pair.relation.replaceAll("_"," "),
+        pair.minimum + " at (" + pair.minimizing_weights.join(", ") + ")",
+        pair.maximum + " at (" + pair.maximizing_weights.join(", ") + ")"]),"Exact preference certificates"));
+    }
+    $("ordering").replaceChildren(pane);
+    announce("Scenario recalculated.");
+    checkServer(bundle).then(status=>{
+      if (ticket===sequence && status) $("ordering").append(el("p",status,"muted"));
+    });
+  } catch (err) {
+    latest = null;
+    $("export").disabled = true;
+    $("outcomes").replaceChildren();
+    $("ordering").replaceChildren();
+    $("error").textContent = err.message;
+    $("error").hidden = false;
+  }
+}
+function schedule() {
+  clearTimeout(timer);
+  $("export").disabled = true;
+  timer = setTimeout(render,100);
+}
+$("settings").addEventListener("submit",event=>{ event.preventDefault();clearTimeout(timer);render(); });
+$("settings").addEventListener("input",schedule);
+$("settings").addEventListener("reset",schedule);
+$("export").addEventListener("click",()=>{ if (latest) save(latest); });
+window.addEventListener("terminal:connected",render);
+render();
+connect();
+</script>
+</body>
+</html>
